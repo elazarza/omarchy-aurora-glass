@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "elazarza.aurora-glass",
+  "name": "Aurora Glass",
+  "version": "0.1.0",
+  "author": "elazarza",
+  "description": "Frosted ice behind the bar with the northern lights drifting inside, in the theme's own colors",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "AuroraGlass.qml"
+  },
+  "barWidget": {
+    "displayName": "Aurora Glass",
+    "description": "Frosted ice behind the bar with the northern lights drifting inside",
+    "category": "Appearance",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "motion": "hover",
+      "strength": 0.7
+    }
+  }
+}
