@@ -2,7 +2,7 @@
 
 An Omarchy shell plugin that puts a slab of frosted ice behind the bar, with the northern lights drifting inside it, in the current theme's own colors.
 
-![Aurora Glass behind the Omarchy bar](screenshot.png)
+![Aurora Glass behind the Omarchy bar, shown at twice its size in two halves](screenshot.png)
 
 The plugin draws the glass in a window of its own, underneath the bar. The bar stays Omarchy's own, with all its widgets. Its colors come from the active theme's `colors.toml` (green, cyan, blue and magenta), so it changes with the theme. It looks best with [Aurora Veil](https://github.com/elazarza/omarchy-aurora-veil-theme).
 
