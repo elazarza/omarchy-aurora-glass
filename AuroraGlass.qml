@@ -31,11 +31,11 @@ BarWidget {
   implicitHeight: 0
 
   readonly property string motion: {
-    var m = settings && settings.motion ? String(settings.motion) : "hover"
+    let m = settings && settings.motion ? String(settings.motion) : "hover"
     return m === "always" || m === "still" ? m : "hover"
   }
   readonly property real strength: {
-    var s = settings && settings.strength !== undefined ? Number(settings.strength) : 0.7
+    let s = settings && settings.strength !== undefined ? Number(settings.strength) : 0.7
     return isNaN(s) ? 0.7 : Math.max(0, Math.min(1, s))
   }
 
@@ -74,26 +74,26 @@ BarWidget {
     function onAccentChanged() { colorsFile.reload() }
   }
   function parseColors(toml) {
-    var out = {}
-    var lines = String(toml || "").split("\n")
-    for (var i = 0; i < lines.length; ++i) {
-      var m = lines[i].match(/^\s*([a-z_]+)\s*=\s*"(#[0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?"/)
+    let out = {}
+    let lines = String(toml || "").split("\n")
+    for (let i = 0; i < lines.length; ++i) {
+      let m = lines[i].match(/^\s*([a-z_]+)\s*=\s*"(#[0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?"/)
       if (m) out[m[1]] = m[2]
     }
     return out
   }
   function pick(names, fallback) {
-    for (var i = 0; i < names.length; ++i)
+    for (let i = 0; i < names.length; ++i)
       if (themeColors[names[i]]) return themeColors[names[i]]
     return fallback
   }
   function shade(c, k) {
-    var q = Qt.color(c)
+    let q = Qt.color(c)
     return Qt.rgba(q.r * k, q.g * k, q.b * k, 1)
   }
   readonly property var material: {
-    var bg = Commons.Color.background
-    var accent = Commons.Color.accent
+    let bg = Commons.Color.background
+    let accent = Commons.Color.accent
     return {
       body: [pick(["lighter_background"], shade(bg, 1.5)), pick(["background"], bg), pick(["darker_background"], shade(bg, 0.6))],
       bodyAlpha: 0.8,
@@ -209,15 +209,15 @@ BarWidget {
     }
 
     function rgba(c, a) {
-      var q = Qt.color(c)
+      let q = Qt.color(c)
       return "rgba(" + Math.round(q.r * 255) + "," + Math.round(q.g * 255) + "," + Math.round(q.b * 255) + "," + Math.max(0, Math.min(1, q.a * a)).toFixed(3) + ")"
     }
     function rnd(i, k) {
-      var s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
+      let s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
       return s - Math.floor(s)
     }
     function mix(a, b, t) {
-      var p = Qt.color(a), q = Qt.color(b)
+      let p = Qt.color(a), q = Qt.color(b)
       return Qt.rgba(p.r + (q.r - p.r) * t, p.g + (q.g - p.g) * t, p.b + (q.b - p.b) * t, 1)
     }
 
@@ -227,22 +227,22 @@ BarWidget {
     function paintVeil(ctx, w, h, colors, seed, rays) {
       ctx.reset()
       if (w < 2 || h < 2) return
-      var TAU = Math.PI * 2
-      var ph = function (k) { return glass.rnd(seed, k) * TAU }
-      var step = 2
-      for (var x = 0; x < 2 * w; x += step) {
-        var u = x / w
-        var hem = h * (rays ? 0.62 : 0.5) + h * 0.16 * Math.sin(TAU * u + ph(1)) + h * 0.07 * Math.sin(TAU * 3 * u + ph(2))
-        var burn = 0.56 + 0.34 * Math.sin(TAU * 2 * u + ph(3)) + 0.22 * Math.sin(TAU * 5 * u + ph(4))
+      let TAU = Math.PI * 2
+      let ph = function (k) { return glass.rnd(seed, k) * TAU }
+      let step = 2
+      for (let x = 0; x < 2 * w; x += step) {
+        let u = x / w
+        let hem = h * (rays ? 0.62 : 0.5) + h * 0.16 * Math.sin(TAU * u + ph(1)) + h * 0.07 * Math.sin(TAU * 3 * u + ph(2))
+        let burn = 0.56 + 0.34 * Math.sin(TAU * 2 * u + ph(3)) + 0.22 * Math.sin(TAU * 5 * u + ph(4))
         burn = Math.max(0, Math.min(1, burn))
         burn = burn * burn * (3 - 2 * burn)
         if (rays) burn *= 0.45 + 0.55 * Math.abs(Math.sin(TAU * 41 * u + ph(5)) * Math.sin(TAU * 17 * u + ph(6)))
         if (burn < 0.02) continue
-        var hue = 0.5 + 0.5 * Math.sin(TAU * u + ph(7))
-        var low = glass.mix(colors[0], colors[1 % colors.length], hue)
-        var high = colors[2 % colors.length]
-        var g = ctx.createLinearGradient(0, 0, 0, h)
-        var at = Math.max(0.05, Math.min(0.95, hem / h))
+        let hue = 0.5 + 0.5 * Math.sin(TAU * u + ph(7))
+        let low = glass.mix(colors[0], colors[1 % colors.length], hue)
+        let high = colors[2 % colors.length]
+        let g = ctx.createLinearGradient(0, 0, 0, h)
+        let at = Math.max(0.05, Math.min(0.95, hem / h))
         g.addColorStop(0, glass.rgba(high, (rays ? 0.2 : 0.3) * burn))
         g.addColorStop(Math.max(0, at - 0.42), glass.rgba(glass.mix(high, low, 0.5), (rays ? 0.5 : 0.42) * burn))
         g.addColorStop(at, glass.rgba(low, (rays ? 1.0 : 0.55) * burn))
@@ -259,27 +259,27 @@ BarWidget {
       anchors.fill: parent
       canvasSize: Qt.size(Math.max(1, glass.paintWidth), Math.max(1, glass.paintHeight))
       onPaint: {
-        var ctx = base.getContext("2d")
-        var m = glass.material
-        var w = glass.paintWidth, h = glass.paintHeight
+        let ctx = base.getContext("2d")
+        let m = glass.material
+        let w = glass.paintWidth, h = glass.paintHeight
         ctx.reset()
         if (!m || w < 2 || h < 2) return
-        var body = ctx.createLinearGradient(0, 0, 0, h)
-        for (var i = 0; i < m.body.length; ++i)
+        let body = ctx.createLinearGradient(0, 0, 0, h)
+        for (let i = 0; i < m.body.length; ++i)
           body.addColorStop(m.body.length === 1 ? 0 : i / (m.body.length - 1), glass.rgba(m.body[i], m.bodyAlpha))
         ctx.fillStyle = body
         ctx.fillRect(0, 0, w, h)
-        var pool = ctx.createLinearGradient(0, h * 0.55, 0, h)
+        let pool = ctx.createLinearGradient(0, h * 0.55, 0, h)
         pool.addColorStop(0, glass.rgba(m.aurora[0], 0))
         pool.addColorStop(1, glass.rgba(m.aurora[0], 0.16))
         ctx.fillStyle = pool
         ctx.fillRect(0, h * 0.55, w, h * 0.45)
-        var count = Math.round(w / 14)
-        for (var s = 0; s < count; ++s) {
-          var sx = glass.rnd(s, 11) * w, sy = glass.rnd(s, 12) * h * 0.8
-          var b = glass.rnd(s, 13)
+        let count = Math.round(w / 14)
+        for (let s = 0; s < count; ++s) {
+          let sx = glass.rnd(s, 11) * w, sy = glass.rnd(s, 12) * h * 0.8
+          let b = glass.rnd(s, 13)
           if (b > 0.97) {
-            var halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 2.2)
+            let halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 2.2)
             halo.addColorStop(0, glass.rgba(m.frost, 0.85))
             halo.addColorStop(1, glass.rgba(m.frost, 0))
             ctx.fillStyle = halo
@@ -305,7 +305,7 @@ BarWidget {
         x: -glass.width + glass.driftFar * glass.width
         canvasSize: Qt.size(Math.max(1, glass.paintWidth * 2), Math.max(1, glass.paintHeight))
         onPaint: {
-          var a = glass.material ? glass.material.aurora : []
+          let a = glass.material ? glass.material.aurora : []
           if (a.length) glass.paintVeil(far.getContext("2d"), glass.paintWidth, glass.paintHeight, [a[2 % a.length], a[3 % a.length], a[2 % a.length]], 7, false)
         }
       }
@@ -340,21 +340,21 @@ BarWidget {
       anchors.fill: parent
       canvasSize: Qt.size(Math.max(1, glass.paintWidth), Math.max(1, glass.paintHeight))
       onPaint: {
-        var ctx = front.getContext("2d")
-        var m = glass.material
-        var w = glass.paintWidth, h = glass.paintHeight
+        let ctx = front.getContext("2d")
+        let m = glass.material
+        let w = glass.paintWidth, h = glass.paintHeight
         ctx.reset()
         if (!m || w < 2 || h < 2) return
-        var sheen = ctx.createLinearGradient(0, 0, 0, h * 0.5)
+        let sheen = ctx.createLinearGradient(0, 0, 0, h * 0.5)
         sheen.addColorStop(0, glass.rgba(m.frost, 0.22))
         sheen.addColorStop(0.35, glass.rgba(m.frost, 0.05))
         sheen.addColorStop(1, glass.rgba(m.frost, 0))
         ctx.fillStyle = sheen
         ctx.fillRect(0, 0, w, h * 0.5)
-        var hem = ctx.createLinearGradient(0, 0, w, 0)
-        var n = m.aurora.length
+        let hem = ctx.createLinearGradient(0, 0, w, 0)
+        let n = m.aurora.length
         hem.addColorStop(0, glass.rgba(m.aurora[0], 0))
-        for (var i = 0; i < n; ++i)
+        for (let i = 0; i < n; ++i)
           hem.addColorStop(0.1 + 0.8 * (n === 1 ? 0.5 : i / (n - 1)), glass.rgba(m.aurora[i], 0.75))
         hem.addColorStop(1, glass.rgba(m.aurora[n - 1], 0))
         ctx.strokeStyle = hem

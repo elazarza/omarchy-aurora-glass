@@ -4,6 +4,7 @@
   "name": "Aurora Glass",
   "version": "0.1.0",
   "author": "elazarza",
+  "license": "MIT",
   "description": "Frosted ice behind the bar with the northern lights drifting inside, in the theme's own colors",
   "kinds": [
     "bar-widget"
